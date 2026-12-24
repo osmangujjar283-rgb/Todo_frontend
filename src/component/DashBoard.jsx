@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import "../style/Dashboard.css";
+import "../style/DashBoard.css";
 import Sidebar from "./sidebar";
 import { getTodos, createTodo, deleteTodo, completeTodo, editTodo } from "../services/todoService";
 
