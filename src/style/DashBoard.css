@@ -1,0 +1,726 @@
+
+/* =========================================
+   1. GLOBAL DASHBOARD LAYOUT
+========================================= */
+
+.dashboard-layout {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  min-height: 100vh;
+  width: 100%;
+  background: #f1f5f9;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+.dashboard-main {
+  flex: 1;
+  min-width: 0;
+  padding: 35px;
+  background: #f8fafc;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+/* =========================================
+   2. DASHBOARD HEADER
+========================================= */
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.dashboard-header h1 {
+  font-size: 28px;
+  font-weight: 750;
+  color: #172033;
+  margin: 0;
+  letter-spacing: -0.7px;
+}
+
+.dashboard-main h2 {
+  color: #172033;
+  font-size: 23px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.dashboard-main > p {
+  color: #64748b;
+  font-size: 15px;
+  margin-top: 5px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   3. DASHBOARD STATISTICS
+========================================= */
+
+.todo-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin: 28px 0 35px;
+}
+
+.stat-card {
+  position: relative;
+  padding: 25px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+  text-align: left;
+  transition: 0.25s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+
+.stat-card h3 {
+  font-size: 32px;
+  font-weight: 750;
+  color: #2563eb;
+  margin: 0 0 8px;
+}
+
+.stat-card p {
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* =========================================
+   4. CREATE TODO FORM
+========================================= */
+
+.dashboard-main form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 22px;
+  margin: 25px 0 30px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+}
+
+.dashboard-main form input {
+  flex: 1;
+  min-width: 180px;
+  padding: 13px 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.dashboard-main form input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.dashboard-main form select {
+  padding: 13px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* =========================================
+   5. BUTTONS
+========================================= */
+
+.dashboard-main button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dashboard-main button:hover:not(:disabled) {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+}
+
+.dashboard-main button:disabled {
+  background: #cbd5e1;
+  color: #64748b;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* =========================================
+   6. TODO LIST SECTION
+========================================= */
+
+.todo-list {
+  padding: 25px;
+  margin-top: 25px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+}
+
+.todo-list h2 {
+  font-size: 21px;
+  margin: 0 0 20px;
+  color: #172033;
+}
+
+/* =========================================
+   7. SEARCH AND FILTER CONTROLS
+========================================= */
+
+.todo-search {
+  width: 100%;
+  max-width: 350px;
+  padding: 12px 15px;
+  margin: 5px 10px 18px 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+  transition: 0.2s ease;
+}
+
+.todo-search:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.todo-list > select {
+  padding: 12px 14px;
+  margin: 5px 10px 18px 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 13px;
+  outline: none;
+  cursor: pointer;
+}
+
+.todo-list > select:focus {
+  border-color: #2563eb;
+}
+
+.todo-list > button {
+  margin: 5px 0 18px;
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.todo-list > button:hover {
+  background: #cbd5e1;
+  color: #172033;
+}
+
+/* =========================================
+   8. TODO CARDS
+========================================= */
+
+.todo-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px;
+  margin: 13px 0;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  transition: 0.25s ease;
+}
+
+.todo-card:hover {
+  border-color: #bfdbfe;
+  box-shadow: 0 5px 15px rgba(15, 23, 42, 0.06);
+  transform: translateY(-2px);
+}
+
+.todo-card p {
+  flex: 1;
+  min-width: 150px;
+  margin: 0;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.todo-card button {
+  padding: 9px 14px;
+  font-size: 12px;
+  border-radius: 7px;
+}
+
+.todo-card button:nth-of-type(1) {
+  background: #e0ecff;
+  color: #1d4ed8;
+}
+
+.todo-card button:nth-of-type(1):hover {
+  background: #bfdbfe;
+}
+
+/* =========================================
+   9. EDIT TODO INPUTS
+========================================= */
+
+.todo-card input {
+  flex: 1;
+  min-width: 120px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.todo-card input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.todo-card select {
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 13px;
+}
+
+/* =========================================
+   10. PRIORITY BADGES
+========================================= */
+
+.priority-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  margin-left: 7px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.priority-badge.high {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.priority-badge.medium {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.priority-badge.low {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+/* =========================================
+   11. PAGINATION
+========================================= */
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin: 25px 0;
+}
+
+.pagination span {
+  color: #475569;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pagination button {
+  padding: 10px 17px;
+}
+
+/* =========================================
+   12. ERROR MESSAGE
+========================================= */
+
+.error {
+  padding: 12px 16px;
+  margin: 15px 0;
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+  border-radius: 9px;
+  color: #b91c1c;
+  font-size: 14px;
+  font-weight: 550;
+}
+
+/* =========================================
+   13. ABOUT SECTION
+========================================= */
+
+.about-section {
+  max-width: 900px;
+  margin: 20px auto;
+}
+
+.about-section h1 {
+  color: #172033;
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.about-subtitle {
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+.about-card {
+  background: #ffffff;
+  padding: 25px;
+  margin-bottom: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+}
+
+.about-card h2 {
+  color: #2563eb;
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.about-card p,
+.about-card li {
+  color: #475569;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.about-card ul {
+  padding-left: 22px;
+}
+
+.about-footer {
+  text-align: center;
+  color: #64748b;
+  margin-top: 25px;
+}
+
+/* =========================================
+   14. SETTINGS SECTION
+========================================= */
+
+.settings-section {
+  max-width: 900px;
+  margin: 20px auto;
+}
+
+.settings-section h1 {
+  color: #172033;
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.settings-section > p {
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+.settings-card {
+  background: #ffffff;
+  padding: 25px;
+  margin: 20px 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+}
+
+.settings-card h2 {
+  color: #172033;
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.settings-card p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.theme-options {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.theme-option {
+  min-width: 150px;
+  padding: 14px 20px;
+  border: 2px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  background: #f8fafc !important;
+  color: #334155 !important;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.theme-option:hover {
+  border-color: #93c5fd !important;
+}
+
+.theme-option.selected {
+  border-color: #2563eb !important;
+  background: #eff6ff !important;
+  color: #1d4ed8 !important;
+}
+
+/* =========================================
+   15. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+  .dashboard-main {
+    padding: 25px;
+  }
+
+  .todo-stats {
+    gap: 14px;
+  }
+
+  .stat-card {
+    padding: 20px;
+  }
+
+  .todo-card {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-layout {
+    flex-direction: column;
+  }
+
+  .dashboard-main {
+    padding: 18px;
+  }
+
+  .dashboard-header h1 {
+    font-size: 23px;
+  }
+
+  .todo-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card {
+    padding: 20px;
+  }
+
+  .dashboard-main form {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px;
+  }
+
+  .dashboard-main form input {
+    width: 100%;
+  }
+
+  .dashboard-main form select,
+  .dashboard-main form button {
+    width: 100%;
+  }
+
+  .todo-list {
+    padding: 16px;
+  }
+
+  .todo-search {
+    max-width: 100%;
+    margin-right: 0;
+  }
+
+  .todo-list > select {
+    width: 100%;
+    margin-right: 0;
+  }
+
+  .todo-card {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 15px;
+  }
+
+  .todo-card p {
+    width: 100%;
+  }
+
+  .todo-card button {
+    width: 100%;
+  }
+
+  .pagination {
+    gap: 10px;
+  }
+
+  .pagination button {
+    padding: 9px 12px;
+  }
+
+  .about-card {
+    padding: 18px;
+  }
+}
+
+/* =========================================
+   16. DARK THEME
+========================================= */
+
+html[data-theme="dark"] body {
+  background: #0f172a;
+  color: #f1f5f9;
+}
+
+html[data-theme="dark"] .dashboard-layout,
+html[data-theme="dark"] .dashboard-main {
+  background: #0f172a;
+  color: #f1f5f9;
+}
+
+/* Sidebar */
+html[data-theme="dark"] .sidebar {
+  background: #111827;
+  color: #f1f5f9;
+}
+
+/* Main sections and cards */
+html[data-theme="dark"] .dashboard-header,
+html[data-theme="dark"] .stat-card,
+html[data-theme="dark"] .todo-list,
+html[data-theme="dark"] .todo-card,
+html[data-theme="dark"] .settings-card,
+html[data-theme="dark"] .about-card,
+html[data-theme="dark"] .dashboard-main form {
+  background: #1e293b;
+  color: #f1f5f9;
+  border-color: #334155;
+}
+
+/* Headings */
+html[data-theme="dark"] .dashboard-header h1,
+html[data-theme="dark"] .dashboard-main h1,
+html[data-theme="dark"] .dashboard-main h2,
+html[data-theme="dark"] .dashboard-main h3,
+html[data-theme="dark"] .settings-card h2,
+html[data-theme="dark"] .about-card h2 {
+  color: #f8fafc;
+}
+
+/* Paragraphs and descriptions */
+html[data-theme="dark"] .dashboard-main p,
+html[data-theme="dark"] .stat-card p,
+html[data-theme="dark"] .todo-card p,
+html[data-theme="dark"] .settings-card p,
+html[data-theme="dark"] .about-card p,
+html[data-theme="dark"] .about-card li,
+html[data-theme="dark"] .about-subtitle,
+html[data-theme="dark"] .about-footer,
+html[data-theme="dark"] .pagination span,
+html[data-theme="dark"] .settings-section > p {
+  color: #cbd5e1;
+}
+
+/* Inputs and select fields */
+html[data-theme="dark"] .dashboard-main input,
+html[data-theme="dark"] .dashboard-main select,
+html[data-theme="dark"] .todo-search,
+html[data-theme="dark"] .todo-card input,
+html[data-theme="dark"] .todo-card select {
+  background: #334155;
+  color: #f8fafc;
+  border-color: #475569;
+}
+
+html[data-theme="dark"] .dashboard-main input::placeholder {
+  color: #94a3b8;
+}
+
+/* Todo list filter button */
+html[data-theme="dark"] .todo-list > button {
+  background: #334155;
+  color: #f1f5f9;
+}
+
+html[data-theme="dark"] .todo-list > button:hover {
+  background: #475569;
+  color: #ffffff;
+}
+
+/* Edit button */
+html[data-theme="dark"] .todo-card button:nth-of-type(1) {
+  background: #334155;
+  color: #93c5fd;
+}
+
+/* Theme selection buttons */
+html[data-theme="dark"] .theme-option {
+  background: #334155 !important;
+  color: #f1f5f9 !important;
+  border-color: #475569 !important;
+}
+
+html[data-theme="dark"] .theme-option.selected {
+  background: #1e40af !important;
+  color: #ffffff !important;
+  border-color: #60a5fa !important;
+}
+
+/* Sidebar links */
+html[data-theme="dark"] .sidebar button {
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] .sidebar button:hover,
+html[data-theme="dark"] .sidebar button.active {
+  background: #334155;
+  color: #ffffff;
+}
+
+/* =========================================
+   17. LIGHT THEME
+========================================= */
+
+html[data-theme="light"] body {
+  background: #f8fafc;
+  color: #172033;
+}
