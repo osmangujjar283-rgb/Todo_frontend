@@ -515,14 +515,24 @@ function DashBoard({ onLogout, theme, setTheme }) {
                       </>
 
                     ) : (
-                      <p>
-                        {todo.title} —{" "}
-                        {todo.completed ? "Completed" : "Pending"} — Priority:
+                      <div className="todo-info">
 
-                        <span className={`priority-badge ${todo.priority}`}>
-                          {todo.priority}
+                        <h3 className="todo-title">
+                          {todo.title}
+                        </h3>
+
+                        <span className={`todo-status ${todo.completed ? "completed" : "pending"}`}>
+                          {todo.completed ? "Completed" : "Pending"}
                         </span>
-                      </p>
+
+                        <div className="todo-priority">
+                        
+                          <span className={`priority-badge ${todo.priority}`}>
+                            {todo.priority}
+                          </span>
+                        </div>
+
+                      </div>
 
                     )}
 

@@ -1,76 +1,8 @@
 
-// import { useState } from "react";
-
-// function Login({ onLogin }) {
-//   const [email, setEmail] = useState("");
-//   const [password, setPassword] = useState("");
-//   async function handleLogin(event) {
-//     event.preventDefault();
-
-//     try {
-//       const response = await fetch(
-//         "http://localhost:3000/api/auth/login",
-//         {
-//           method: "POST",
-//           headers: {
-//             "Content-Type": "application/json"
-//           },
-//           body: JSON.stringify({
-//             email,
-//             password
-//           })
-//         }
-//       );
-
-//       const data = await response.json();
-
-//       if (!response.ok) {
-//         throw new Error(data.message || "Login failed");
-//       }
 
 
 
-//       console.log("Login successful!");
-//       localStorage.setItem("accessToken", data.token);
-
-//       onLogin();
-
-//     } catch (error) {
-//       console.log(error.message);
-//     }
-//   }
-
-//   return (
-//     <>
-//       <h1>Login Form</h1>
-
-//       <form onSubmit={handleLogin}>
-//         <input
-//           type="email"
-//           value={email}
-//           placeholder="Enter your email"
-//           onChange={(event) => setEmail(event.target.value)}
-//         />
-
-//         <input
-//           type="password"
-//           value={password}
-//           placeholder="Enter your password"
-//           onChange={(event) => setPassword(event.target.value)}
-//         />
-
-//         <button type="submit">Login</button>
-//       </form>
-//     </>
-//   );
-// }
-
-// export default Login;
-
-
-
-
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "../style/Login.css";
 
 function Login({ onLogin, onShowSignup }) {
@@ -78,6 +10,61 @@ function Login({ onLogin, onShowSignup }) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+
+  useEffect(() => {
+    if (!window.google) return;
+
+    window.google.accounts.id.initialize({
+      client_id: import.meta.env.VITE_GOOGLE_CLIENT_ID,
+      callback: handleGoogleLogin
+    });
+
+    window.google.accounts.id.renderButton(
+      document.getElementById("google-signin-button"),
+      {
+        theme: "outline",
+        size: "large",
+        text: "continue_with"
+      }
+    );
+  }, []);
+
+  async function handleGoogleLogin(response) {
+    try {
+      setError("");
+      setLoading(true);
+
+      const result = await fetch(
+        `${import.meta.env.VITE_API_URL}/api/auth/google`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          credentials: "include",
+          body: JSON.stringify({
+            credential: response.credential
+          })
+        }
+      );
+
+      const data = await result.json();
+
+      if (!result.ok) {
+        throw new Error(data.message || "Google login failed");
+      }
+
+      sessionStorage.setItem("accessToken", data.token);
+
+      onLogin();
+
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setLoading(false);
+    }
+  }
 
   async function handleLogin(event) {
     event.preventDefault();
@@ -170,6 +157,13 @@ function Login({ onLogin, onShowSignup }) {
           </button>
 
         </form>
+        <div className="login-divider">
+          <span>OR</span>
+        </div>
+
+        <div className="google-login">
+          <div id="google-signin-button"></div>
+        </div>
 
         <div className="login-footer">
           <p>

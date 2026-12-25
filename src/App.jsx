@@ -1,7 +1,7 @@
 
 import { useState, useEffect } from "react";
 import Signup from "./component/signup";
-import Login from "./component/Login";
+import Login from "./component/login";
 import Dashboard from "./component/DashBoard";
 
 function App() {

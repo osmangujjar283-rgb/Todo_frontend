@@ -168,3 +168,28 @@
     font-size: 23px;
   }
 }
+
+
+
+
+/* signup  email varification  */
+.email-confirmation {
+  text-align: center;
+}
+
+.email-confirmation h1 {
+  margin: 20px 0 12px;
+  color: #1e293b;
+}
+
+.email-confirmation p {
+  line-height: 1.7;
+  color: #64748b;
+  margin-bottom: 15px;
+}
+
+.email-expiry {
+  font-size: 13px;
+  font-weight: 600;
+  color: #2563eb !important;
+}
